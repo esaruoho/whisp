@@ -610,7 +610,11 @@ done
 # --- Archive to whisp-transcripts repo ---
 
 TRANSCRIPTS_REPO="$HOME/work/whisp-transcripts"
-if [[ -d "$TRANSCRIPTS_REPO/.git" ]]; then
+# WHISP_NO_ARCHIVE=1: the caller handles archiving. whisp-worker sets it, because this block
+# was committing its private jobs to the repo (found 2026-12-28).
+if [[ "${WHISP_NO_ARCHIVE:-}" == "1" ]]; then
+  echo "(archiving left to the caller)"
+elif [[ -d "$TRANSCRIPTS_REPO/.git" ]]; then
   echo ""
   echo "=== Archiving to whisp-transcripts ==="
   cd "$TRANSCRIPTS_REPO"
