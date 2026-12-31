@@ -55,7 +55,7 @@ def strip_insegment_loops(segments):
 def detect_and_remove_loops(segments, threshold=3):
     """Remove consecutive runs of repeated segments (threshold or more)."""
     if not segments:
-        return segments
+        return [], []
 
     clean = []
     i = 0
